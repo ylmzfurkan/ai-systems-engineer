@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Çok adımlı bir RAG isteğinde tracing olmadan debug neden zordur?",
+      "options": [
+        "Zor değildir, loglar yeterlidir",
+        "Kötü cevabın nedeni retrieval mı, prompt mu, model mi bilinemez — trace her adımın girdi/çıktısını ayrı gösterir ve hatayı katmana indirger",
+        "LLM'ler log tutmayı engeller",
+        "Tracing sadece maliyet ölçer"
+      ],
+      "answer": 1,
+      "explanation": "'Cevap kötüydü' tek başına aksiyon alınabilir bilgi değildir. Trace'te retrieval span'ine bakarsın: yanlış chunk'lar mı geldi? Doğru geldiyse generation span'ine: prompt mu bozuk? Observability, tahmini teşhise çevirir."
+    },
+    {
+      "id": "q2",
+      "question": "Offline eval geçtiği halde online eval neden gereklidir?",
+      "options": [
+        "Gerekli değildir, offline yeterli",
+        "Gerçek kullanıcı trafiği test setinden farklıdır: beklenmedik sorular, dil, konu kayması — kalite canlıda da sürekli ölçülmeli",
+        "Online eval daha ucuzdur",
+        "Yasal zorunluluktur"
+      ],
+      "answer": 1,
+      "explanation": "Test setin dünün bilgisidir; kullanıcılar bugün başka şeyler sorar. Online eval (geri bildirim + örneklem üzerinde judge skoru) dağılım kaymasını, yeni hata türlerini ve sağlayıcı kaynaklı gerilemeleri yakalar. İkisi rakip değil, ardışık savunma hatlarıdır."
+    },
+    {
+      "id": "q3",
+      "question": "Prompt caching en çok hangi durumda maliyeti düşürür?",
+      "options": [
+        "Her istek tamamen farklıysa",
+        "İsteklerin büyük ve sabit bir öneki (uzun system prompt, sabit dokümanlar) paylaşması durumunda — o önek bir kez işlenir, tekrar kullanımı çok ucuzdur",
+        "Sadece küçük modellerde",
+        "Cevaplar cache'lendiğinde"
+      ],
+      "answer": 1,
+      "explanation": "Prompt caching, isteğin değişmeyen baş kısmının (system prompt, tool tanımları, sabit bağlam) işlenmiş halini saklar. 10K token'lık sabit önek + 100 token'lık değişken soru deseninde maliyet ve latency dramatik düşer. Cevap cache'i ayrı bir tekniktir."
+    },
+    {
+      "id": "q4",
+      "question": "p95 latency metriği neden ortalamadan daha anlamlıdır?",
+      "options": [
+        "Hesaplaması daha kolaydır",
+        "Ortalama, kötü deneyimleri gizler — p95 'en yavaş %5 kullanıcı ne yaşıyor' sorusuna cevap verir; kuyruk gecikmesi kullanıcı kaybettirir",
+        "p95 her zaman ortalamadan küçüktür",
+        "Ortalama sadece hatalı istekleri sayar"
+      ],
+      "answer": 1,
+      "explanation": "Ortalama 2 saniye görünürken kullanıcıların %5'i 20 saniye bekliyor olabilir. Percentile metrikleri (p50/p95/p99) dağılımın kuyruğunu gösterir; SLO'lar bu yüzden percentile ile tanımlanır. LLM sistemlerinde uzun kuyruk (retry, uzun üretim) özellikle yaygındır."
+    }
+  ]
+}

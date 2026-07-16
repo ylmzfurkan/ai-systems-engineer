@@ -1,0 +1,13 @@
+{
+  "slug": "07-retrieval-rag",
+  "order": 7,
+  "title": "Retrieval Systems (RAG)",
+  "description": "Şirket bilgisini LLM'e bağla: chunking, vector search, hybrid retrieval, re-ranking.",
+  "contentStatus": "ready",
+  "goals": [
+    "RAG mimarisini uçtan uca kurmak",
+    "Chunking ve embedding stratejilerini karşılaştırmak",
+    "Hybrid search ve re-ranking ile kaliteyi artırmak",
+    "RAG kalitesini eval ile ölçmek"
+  ]
+}

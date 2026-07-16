@@ -1,0 +1,40 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "İşe alan birinin gözünden 10 derin proje, 30 yarım projeden neden daha değerlidir?",
+      "options": [
+        "Sayı önemlidir, 30 her zaman iyidir",
+        "Yarım projeler 'bitiremiyor' sinyali verir; test/deploy/dokümantasyonu tam proje, production'da çalışma yetkinliğinin kanıtıdır — aranan da odur",
+        "GitHub 10 repodan fazlasını göstermez",
+        "Derin projeler daha az zaman alır"
+      ],
+      "answer": 1,
+      "explanation": "Şirketler 'proje başlatan' değil 'ürün ship'leyen' arar. README'siz, testsiz 30 repo gürültüdür; deploy edilmiş, testli, anlatılmış 10 proje 'bu kişi işi sonlandırır' der. Kalite sinyali, nicelik sinyalini her zaman yener."
+    },
+    {
+      "id": "q2",
+      "question": "Demo videosunda ilk 30 saniyede ne olmalı?",
+      "options": [
+        "Kod dosyalarının gezilmesi",
+        "Problemin ve çözümün çalışır halde görünmesi — izleyici önce 'ne işe yarıyor'u görmeli; mimari ve kod sonra gelir",
+        "Kurulum adımları",
+        "Kişisel tanıtım"
+      ],
+      "answer": 1,
+      "explanation": "İzleyicinin (işe alan, yatırımcı, meslektaş) sabrı kısadır. Önce sonuç: 'şu problemi şöyle çözüyor' — çalışan ürün ekranda. İlgi kurulduktan sonra mimariye ve ilginç teknik kararlara geçilir. Anlatı yapısı: problem → çözüm → nasıl → öğrendiklerim."
+    },
+    {
+      "id": "q3",
+      "question": "'Lessons learned' bölümü projeye neden güç katar?",
+      "options": [
+        "Sayfayı uzatır",
+        "Yansıtma yeteneği gösterir: neyin yanlış gittiğini ve ne öğrendiğini dürüstçe yazabilen kişi, öğrenen ve büyüyen mühendis sinyali verir — mülakat sohbetinin de en verimli malzemesidir",
+        "Hataları gizlemenin bir yoludur",
+        "SEO için gereklidir"
+      ],
+      "answer": 1,
+      "explanation": "Kusursuzmuş gibi sunulan proje güven vermez — deneyimli göz zorlukları bilir. 'Chunk boyutunu 3 kez değiştirdim çünkü...' yazan aday, hem derinlik hem dürüstlük gösterir. Mülakatlarda 'zorlandığın bir an' sorusunun cevabı da hazırdır."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "01-python-foundations",
+  "order": 1,
+  "title": "Python Foundations",
+  "description": "Python'u profesyonel seviyede öğren: syntax'tan async'e, testing'den packaging'e.",
+  "contentStatus": "ready",
+  "goals": [
+    "Python syntax'ı ve veri yapılarında akıcılık",
+    "OOP ve type hints ile temiz kod yazmak",
+    "Async programlamanın mantığını kavramak",
+    "pytest ile test yazma alışkanlığı",
+    "uv ile proje paketleme"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Bir pipeline'ın 'idempotent' olması ne demektir?",
+      "options": [
+        "Çok hızlı çalışması",
+        "Aynı girdiyle bir veya beş kez çalıştırmanın aynı sonucu üretmesi — tekrar koşmak veri bozmaz, çiftlemez",
+        "Hiç hata vermemesi",
+        "Paralel çalışabilmesi"
+      ],
+      "answer": 1,
+      "explanation": "Pipeline'lar çöker ve yeniden çalıştırılır — bu normaldir. İdempotent tasarım (içerik hash'i, upsert, deterministik ID'ler) sayesinde retry güvenlidir. İdempotent olmayan pipeline'da her retry duplicate veri demektir."
+    },
+    {
+      "id": "q2",
+      "question": "PostgreSQL'de INSERT ... ON CONFLICT ne sağlar?",
+      "options": [
+        "Hatalı insert'leri loglar",
+        "Kayıt zaten varsa hata yerine güncelleme (veya yoksayma) yapar — idempotent yazmanın temel aracı",
+        "Tabloyu kilitler",
+        "Otomatik yedek alır"
+      ],
+      "answer": 1,
+      "explanation": "Upsert: 'yoksa ekle, varsa güncelle'. Unique constraint ile birlikte kullanılır ve pipeline'ın aynı kaydı ikinci kez işlemesini zararsız kılar. Idempotency'nin veritabanı katmanındaki karşılığıdır."
+    },
+    {
+      "id": "q3",
+      "question": "Cache-aside deseninde akış nasıldır?",
+      "options": [
+        "Her istek önce DB'ye gider, cevap Redis'e de yazılır",
+        "Önce cache'e bakılır; yoksa DB'den okunur, cache'e yazılır ve dönülür — sonraki istekler cache'den beslenir",
+        "Redis ve DB her yazmada eşzamanlı güncellenir",
+        "Cache sadece gece toplu doldurulur"
+      ],
+      "answer": 1,
+      "explanation": "Cache-aside: read path'te önce cache, miss'te DB → cache doldur → dön. TTL ile bayatlama sınırlanır. Embedding sonuçları, LLM cevapları ve pahalı sorgular için AI sistemlerinde en sık kullanılan desendir."
+    },
+    {
+      "id": "q4",
+      "question": "Kullanıcı dosyaları neden veritabanı yerine object storage'da (S3/MinIO) saklanır?",
+      "options": [
+        "Veritabanları dosya saklayamaz",
+        "Object storage ucuz, sınırsız ölçekli ve URL ile doğrudan erişilebilir; DB'yi blob'larla şişirmek backup ve performansı bozar",
+        "Object storage daha güvenlidir",
+        "Dosyalar sadece object storage'da şifrelenebilir"
+      ],
+      "answer": 1,
+      "explanation": "DB, yapılandırılmış veri ve transaction için; object storage büyük binary'ler içindir. DB'de metadata (yol, boyut, sahip), storage'da dosyanın kendisi tutulur; presigned URL ile istemci dosyayı API'yi yormadan indirir/yükler."
+    }
+  ]
+}

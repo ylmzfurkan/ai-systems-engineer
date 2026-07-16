@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Self-attention mekanizmasının yaptığı iş özünde nedir?",
+      "options": [
+        "Metni sıkıştırarak belleği azaltmak",
+        "Her token'ın, dizideki diğer token'lara ne kadar 'dikkat edeceğini' öğrenilmiş ağırlıklarla hesaplamak",
+        "Kelimeleri alfabetik sıralamak",
+        "Yanlış kelimeleri düzeltmek"
+      ],
+      "answer": 1,
+      "explanation": "Attention, her token için diğer token'larla ilişki ağırlıkları üretir: 'bankaya gittim, para yatırdım' cümlesinde 'banka'nın anlamını 'para' token'ı netleştirir. Q/K/V matrisleri bu 'kim kime bakmalı' hesabının öğrenilmiş halidir."
+    },
+    {
+      "id": "q2",
+      "question": "Embedding vektörlerinin en önemli özelliği nedir?",
+      "options": [
+        "Her kelime için benzersiz rastgele sayılardır",
+        "Anlamca yakın metinler, vektör uzayında da yakın olur — benzerlik matematiksel olarak ölçülebilir",
+        "Sadece İngilizce metinlerde çalışırlar",
+        "Metnin şifrelenmiş halidir, geri çözülebilir"
+      ],
+      "answer": 1,
+      "explanation": "Embedding, anlamı geometriye çevirir: 'kedi' ile 'köpek' vektörleri, 'kedi' ile 'kamyon'dan daha yakındır. Cosine similarity ile bu yakınlık ölçülür — RAG'de 'soruya en alakalı dokümanı bul' işleminin tamamı bu özelliğe dayanır."
+    },
+    {
+      "id": "q3",
+      "question": "LLM pretraining'in temel görevi nedir?",
+      "options": [
+        "Soru-cevap çiftlerini ezberlemek",
+        "Devasa metin korpusunda 'sonraki token'ı tahmin etmek — dil ve dünya bilgisi bu görevden doğar",
+        "İnsan geri bildirimiyle kibarlık öğrenmek",
+        "İnternetten gerçek zamanlı bilgi çekmek"
+      ],
+      "answer": 1,
+      "explanation": "Pretraining tek ve basit bir hedefle yapılır: sonraki token'ı tahmin et. Bunu trilyonlarca token'da iyi yapabilmek; grameri, olguları ve akıl yürütme desenlerini öğrenmeyi zorunlu kılar. SFT/RLHF sonradan bu ham yeteneği asistan davranışına şekillendirir."
+    },
+    {
+      "id": "q4",
+      "question": "Quantization ne yapar ve bedeli nedir?",
+      "options": [
+        "Modeli yeniden eğitir; bedeli zaman kaybıdır",
+        "Ağırlıkları daha az bit ile temsil eder (örn. 16→4 bit); bellek/maliyet düşer, kalitede bir miktar kayıp olabilir",
+        "Context window'u kısaltır",
+        "Modelin katman sayısını azaltır"
+      ],
+      "answer": 1,
+      "explanation": "Quantization, ağırlık hassasiyetini düşürerek modeli küçültür: 70B'lik bir model 4-bit'te tüketici GPU'suna sığabilir. Genelde küçük bir kalite kaybıyla büyük bellek/hız kazancı sağlar — üretimde maliyet optimizasyonunun temel araçlarından."
+    },
+    {
+      "id": "q5",
+      "question": "Mixture of Experts (MoE) mimarisinin avantajı nedir?",
+      "options": [
+        "Tüm parametreler her token için çalışır, kalite artar",
+        "Her token için parametrelerin yalnızca bir kısmı (seçilen expert'ler) aktifleşir — büyük kapasite, daha düşük hesap maliyeti",
+        "Model birden fazla dilde konuşabilir",
+        "Birden fazla model aynı anda cevap verir, en iyisi seçilir"
+      ],
+      "answer": 1,
+      "explanation": "MoE'de router, her token'ı birkaç expert'e yönlendirir; modelin toplam parametresi büyük ama token başına hesap küçüktür. Böylece 'büyük model kalitesi, küçük model maliyeti'ne yaklaşılır — birçok modern frontier model bu yüzden MoE kullanır."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "00-engineering-mindset",
+  "order": 0,
+  "title": "Engineering Mindset & Setup",
+  "description": "Profesyonel yazılım geliştirme nasıl yapılır, geliştirme ortamını kur, dokümantasyon okuma alışkanlığı kazan.",
+  "contentStatus": "ready",
+  "goals": [
+    "Profesyonel yazılım geliştirme sürecini kavramak",
+    "Terminal ve shell'de rahat çalışabilmek",
+    "Git + GitHub temel akışını oturtmak",
+    "Tam bir geliştirme ortamı kurmak (Python, Node, Docker, PostgreSQL, Redis)",
+    "Dokümantasyon okuma alışkanlığı kazanmak"
+  ]
+}

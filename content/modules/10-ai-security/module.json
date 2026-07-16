@@ -1,0 +1,13 @@
+{
+  "slug": "10-ai-security",
+  "order": 10,
+  "title": "AI Security",
+  "description": "AI sistemlerine özgü saldırı yüzeyleri: prompt injection, RAG poisoning, red teaming.",
+  "contentStatus": "outline",
+  "goals": [
+    "AI uygulamaları için threat model çıkarmak",
+    "Prompt injection ve savunmalarını uygulamalı öğrenmek",
+    "Garak ve PyRIT ile red teaming yapmak",
+    "OWASP LLM Top 10'u kendi sistemine uygulamak"
+  ]
+}

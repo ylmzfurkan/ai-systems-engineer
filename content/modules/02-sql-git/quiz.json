@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "LEFT JOIN ile INNER JOIN arasındaki fark nedir?",
+      "options": [
+        "LEFT JOIN daha hızlıdır",
+        "INNER JOIN sadece eşleşen satırları döner; LEFT JOIN sol tablonun tüm satırlarını döner, eşleşmeyenlerde sağ taraf NULL olur",
+        "LEFT JOIN sadece iki tabloyla çalışır",
+        "Fark yoktur, ikisi de aynı sonucu verir"
+      ],
+      "answer": 1,
+      "explanation": "INNER JOIN yalnızca her iki tabloda karşılığı olan satırları döner. LEFT JOIN sol tablonun tamamını korur; 'görevi olmayan kullanıcılar dahil tüm kullanıcılar' gibi sorgularda LEFT JOIN gerekir."
+    },
+    {
+      "id": "q2",
+      "question": "Python'da SQL sorgusuna kullanıcı girdisini f-string ile eklemek neden tehlikelidir?",
+      "options": [
+        "Performans düşer",
+        "SQL injection'a kapı açar — kullanıcı girdisi sorgunun yapısını değiştirebilir",
+        "f-string SQL içinde çalışmaz",
+        "Sadece Türkçe karakterlerde sorun çıkarır"
+      ],
+      "answer": 1,
+      "explanation": "f\"SELECT * FROM users WHERE name = '{name}'\" sorgusuna name olarak \"' OR '1'='1\" gelirse tüm tablo döner. Parametreli sorgu (cursor.execute(sql, params)) girdiyi veri olarak işler, kod olarak değil."
+    },
+    {
+      "id": "q3",
+      "question": "Bir tabloya index eklemenin maliyeti nedir?",
+      "options": [
+        "Maliyeti yoktur, her sütuna index eklenmelidir",
+        "Sadece disk alanı kullanır",
+        "Her INSERT/UPDATE/DELETE işlemi yavaşlar çünkü index de güncellenmek zorundadır",
+        "SELECT sorguları yavaşlar"
+      ],
+      "answer": 2,
+      "explanation": "Index okumaları hızlandırır ama her yazma işleminde index'in de güncellenmesi gerekir. Bu yüzden index, sorgu desenlerine göre bilinçli eklenir — EXPLAIN ANALYZE ile ihtiyaç doğrulanarak."
+    },
+    {
+      "id": "q4",
+      "question": "Transaction'ın ortasında hata oluşursa ROLLBACK ne sağlar?",
+      "options": [
+        "Sadece son komut geri alınır",
+        "Transaction içindeki TÜM değişiklikler geri alınır — veritabanı transaction öncesi tutarlı haline döner",
+        "Veritabanı yeniden başlatılır",
+        "Hata görmezden gelinir ve devam edilir"
+      ],
+      "answer": 1,
+      "explanation": "Atomicity (ACID'in A'sı): transaction ya bütünüyle uygulanır ya hiç uygulanmaz. Para transferi örneğinde 'birinden düştü ama diğerine geçmedi' durumu ROLLBACK sayesinde imkânsızdır."
+    },
+    {
+      "id": "q5",
+      "question": "git rebase ile git merge'ün temel farkı nedir?",
+      "options": [
+        "rebase commit'leri hedef branch'in ucuna taşıyarak doğrusal geçmiş üretir; merge iki geçmişi merge commit ile birleştirir",
+        "rebase daha güvenlidir, her zaman tercih edilmelidir",
+        "merge sadece GitHub'da yapılabilir",
+        "rebase commit'leri siler"
+      ],
+      "answer": 0,
+      "explanation": "Merge, iki dalın geçmişini koruyup bir merge commit ekler. Rebase, senin commit'lerini hedefin ucuna yeniden uygular — temiz doğrusal geçmiş verir ama commit hash'leri değişir; bu yüzden paylaşılan branch'lerde rebase yapılmaz."
+    }
+  ]
+}

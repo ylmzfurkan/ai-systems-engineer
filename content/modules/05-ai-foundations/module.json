@@ -1,0 +1,13 @@
+{
+  "slug": "05-ai-foundations",
+  "order": 5,
+  "title": "AI Foundations",
+  "description": "LLM'lerin altındaki makineyi anla: neural network'lerden transformer'lara.",
+  "contentStatus": "ready",
+  "goals": [
+    "Neural network'ün nasıl öğrendiğini kavramak",
+    "Token, embedding ve attention kavramlarını içselleştirmek",
+    "Transformer mimarisini bileşen bileşen açıklayabilmek",
+    "Fine-tuning, quantization ve MoE kavramlarını bilmek"
+  ]
+}

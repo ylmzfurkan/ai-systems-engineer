@@ -1,0 +1,13 @@
+{
+  "slug": "14-product-thinking",
+  "order": 14,
+  "title": "Product Thinking",
+  "description": "Teknik olarak etkileyici değil, gerçekten kullanılan AI ürünleri: discovery, metrikler, maliyet.",
+  "contentStatus": "outline",
+  "goals": [
+    "Problemi çözümden önce keşfetmek (discovery)",
+    "AI ürünlerine özgü UX desenlerini uygulamak",
+    "Doğru metrikleri seçip deneyle doğrulamak",
+    "Birim ekonomisi hesabı yapmak"
+  ]
+}

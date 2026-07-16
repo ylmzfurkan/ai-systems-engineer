@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "RAG'de chunk boyutunu çok büyük seçmenin riski nedir?",
+      "options": [
+        "Embedding üretilemez",
+        "Chunk içinde konu karışır, embedding bulanıklaşır ve retrieval isabeti düşer; ayrıca context'e gereksiz metin taşınır",
+        "Veritabanı dolmaz",
+        "Hiçbir risk yoktur, büyük her zaman iyidir"
+      ],
+      "answer": 1,
+      "explanation": "Bir chunk birden çok konu içerirse embedding'i hiçbirini net temsil etmez ('ortalama' bir vektör olur). Küçük chunk isabetli bulunur ama bağlam eksik kalabilir — bu yüzden boyut/overlap bir trade-off'tur ve eval ile ayarlanır."
+    },
+    {
+      "id": "q2",
+      "question": "Vektör arama varken BM25 (keyword) aramaya neden hâlâ ihtiyaç var?",
+      "options": [
+        "Vektör arama pahalı olduğu için",
+        "Tam eşleşme gereken sorgularda (hata kodu, ürün adı, ID) vektör arama başarısız olabilir; keyword arama bunları kaçırmaz",
+        "BM25 daha modern bir tekniktir",
+        "Vektör arama Türkçe desteklemez"
+      ],
+      "answer": 1,
+      "explanation": "'ERR_CONN_5432 hatası ne?' sorgusunda anahtar, o kodun birebir geçtiği dokümandır — anlamsal benzerlik bunu ıskalayabilir. Hybrid search ikisini birleştirir (örn. RRF ile) ve pratikte tek başına her ikisinden de iyi sonuç verir."
+    },
+    {
+      "id": "q3",
+      "question": "RAG sisteminde 'faithfulness' neyi ölçer?",
+      "options": [
+        "Cevabın hızını",
+        "Cevaptaki iddiaların, getirilen dokümanlarca desteklenip desteklenmediğini — yani modelin uydurup uydurmadığını",
+        "Kullanıcının cevabı beğenip beğenmediğini",
+        "Embedding modelinin doğruluğunu"
+      ],
+      "answer": 1,
+      "explanation": "Faithfulness: cevap, retrieval'dan gelen kaynaklara sadık mı? Model doğru chunk'ları alıp yine de kendi bilgisinden uydurabilir. Enterprise RAG'de 'kaynaksız iddia yok' kuralı bu metrikle denetlenir."
+    },
+    {
+      "id": "q4",
+      "question": "Retrieval kalitesi ile cevap (generation) kalitesini neden ayrı ölçmelisin?",
+      "options": [
+        "Ayrı ölçmek gereksizdir, tek skor yeterli",
+        "Sorun hangi katmanda teşhis edilsin diye: doğru chunk hiç gelmiyorsa problem retrieval'da; geliyorsa ama cevap kötüyse problem prompt/modelde",
+        "İki ayrı ekip çalıştığı için",
+        "Retrieval ölçülemez, sadece cevap ölçülür"
+      ],
+      "answer": 1,
+      "explanation": "RAG iki aşamalı bir sistemdir ve uçtan uca tek skor, hatanın yerini söylemez. recall@k düşükse chunking/embedding/arama düzeltilir; recall iyi ama cevap kötüyse prompt ve generation tarafına bakılır. Katmanlı ölçüm = hızlı teşhis."
+    }
+  ]
+}

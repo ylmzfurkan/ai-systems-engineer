@@ -1,0 +1,13 @@
+{
+  "slug": "08-data-engineering",
+  "order": 8,
+  "title": "Data Engineering",
+  "description": "AI sistemlerini besleyen veri hatları: ETL, orkestrasyon, Redis, object storage.",
+  "contentStatus": "outline",
+  "goals": [
+    "İdempotent, tekrar çalıştırılabilir pipeline'lar kurmak",
+    "Orkestrasyon kavramlarını (Airflow modeli) öğrenmek",
+    "Redis'i cache ve kuyruk olarak kullanmak",
+    "Object storage ile dosya akışı yönetmek"
+  ]
+}

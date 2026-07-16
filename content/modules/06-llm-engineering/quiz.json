@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "LLM çıktısını Pydantic ile doğrulamak neden gereklidir?",
+      "options": [
+        "LLM'ler her zaman geçerli JSON üretir, gerek yoktur",
+        "LLM çıktısı güvenilmez dış veridir: alan eksik/yanlış tipte olabilir — sınırda doğrulanmadan sisteme sokulmaz",
+        "Pydantic çıktıyı daha hızlı üretir",
+        "Sadece streaming kullanırken gereklidir"
+      ],
+      "answer": 1,
+      "explanation": "LLM çıktısı, kullanıcı girdisi gibi güvenilmez kabul edilir: şemaya uymayabilir, alan atlayabilir, tip şaşırtabilir. Pydantic doğrulaması hatayı sınırda yakalar; başarısızsa retry/fallback devreye girer. 'Sınırdan geçen veri doğrulanır' kuralının LLM hali."
+    },
+    {
+      "id": "q2",
+      "question": "Tool calling'de 'tool result' modele neden geri gönderilir?",
+      "options": [
+        "Loglama için",
+        "Model, aracın sonucunu görerek bir sonraki adıma karar verir — döngü budur: karar → araç → sonuç → karar",
+        "API bunu zorunlu kılmaz, opsiyoneldir",
+        "Token maliyetini azaltmak için"
+      ],
+      "answer": 1,
+      "explanation": "Tool calling bir konuşma döngüsüdür: model aracı çağırmak İSTEDİĞİNİ söyler, senin kodun aracı çalıştırır, sonucu modele geri verirsin; model buna göre ya cevap üretir ya başka araç ister. Sonuç geri gitmezse model kör kalır."
+    },
+    {
+      "id": "q3",
+      "question": "MCP'nin çözdüğü temel problem nedir?",
+      "options": [
+        "LLM'lerin daha hızlı cevap vermesi",
+        "Her uygulama × her araç için özel entegrasyon yazma sorunu — araçlar bir kez MCP server olarak yazılır, tüm uyumlu istemciler kullanır",
+        "Modellerin birbirleriyle konuşması",
+        "Prompt'ların şifrelenmesi"
+      ],
+      "answer": 1,
+      "explanation": "MCP'siz dünyada N uygulama × M araç = N×M entegrasyon gerekir. MCP standart bir protokol tanımlar: aracını bir kez MCP server yaparsın; Claude Code, Claude.ai veya başka herhangi bir MCP istemcisi onu kullanabilir. USB-C benzetmesi yaygındır."
+    },
+    {
+      "id": "q4",
+      "question": "Prompt'u değiştirdin ve 3 örnekte denedin, iyi görünüyor. Production'a almadan önce ne yapmalısın?",
+      "options": [
+        "Hemen deploy — 3 örnek yeterli",
+        "Eval setinin tamamını çalıştırıp önceki sürümle skorları karşılaştırmak — 3 örnekte iyileşme, 50 vakada gerileme olabilir",
+        "Temperature'ı düşürmek",
+        "Daha uzun prompt yazmak"
+      ],
+      "answer": 1,
+      "explanation": "Prompt değişikliği koddaki refactor gibidir: bir yeri düzeltirken başka yeri bozabilir. Regression eval bu yüzden vardır — değişiklik tüm test setinde koşulur ve skor karşılaştırılır. 'Gibi görünüyor' bir metrik değildir."
+    },
+    {
+      "id": "q5",
+      "question": "Ne zaman multi-agent yerine tek agent tercih edilmelidir?",
+      "options": [
+        "Her zaman multi-agent daha iyidir",
+        "Görev tek bir bağlam içinde çözülebiliyorsa — multi-agent ek token maliyeti, gecikme ve hata yayılımı getirir",
+        "Sadece bütçe yoksa",
+        "Tek agent artık kullanılmıyor"
+      ],
+      "answer": 1,
+      "explanation": "Multi-agent; koordinasyon yükü, çoklanan token maliyeti ve agent'lar arası bilgi kaybı demektir. Doğru sıra: önce tek güçlü prompt, sonra tool'lu tek agent, ancak görev gerçekten bölünebilir ve paralelse multi-agent. Karmaşıklık kazanılmalı, varsayılan olmamalı."
+    }
+  ]
+}

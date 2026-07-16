@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Git'te 'staging area' ne işe yarar?",
+      "options": [
+        "Kodun production'a çıkmadan önce test edildiği sunucu",
+        "Bir sonraki commit'e girecek değişikliklerin toplandığı ara katman",
+        "Silinen dosyaların geri alınabildiği çöp kutusu",
+        "GitHub'daki pull request bekleme listesi"
+      ],
+      "answer": 1,
+      "explanation": "Staging area, working directory ile repository arasındaki ara katmandır: `git add` ile buraya aldığın değişiklikler, `git commit` ile kalıcı kayda geçer. Bu sayede hangi değişikliklerin tek commit'te gruplanacağını sen kontrol edersin."
+    },
+    {
+      "id": "q2",
+      "question": "Bir API anahtarını yanlışlıkla commit'leyip push'ladın. Doğru yaklaşım hangisi?",
+      "options": [
+        "Dosyayı silip yeni bir commit atmak yeterli",
+        "Commit mesajını değiştirmek yeterli",
+        "Anahtarı sızmış kabul edip iptal etmek (revoke) ve yenisini üretmek",
+        "Repo private ise hiçbir şey yapmaya gerek yok"
+      ],
+      "answer": 2,
+      "explanation": "Push'lanan bir secret, Git geçmişinde kalır ve sızmış sayılır — dosyayı silmek geçmişi temizlemez. Tek güvenli yol anahtarı revoke edip yenisini üretmektir. Bu yüzden `.env` dosyaları her zaman `.gitignore`'da olmalı."
+    },
+    {
+      "id": "q3",
+      "question": "`history | grep docker` komutundaki `|` (pipe) ne yapar?",
+      "options": [
+        "İki komutu sırayla, birbirinden bağımsız çalıştırır",
+        "Soldaki komutun çıktısını sağdaki komuta girdi olarak verir",
+        "Komutun çıktısını bir dosyaya yazar",
+        "Komutu arka planda çalıştırır"
+      ],
+      "answer": 1,
+      "explanation": "Pipe, soldaki komutun çıktısını sağdakinin girdisi yapar: `history` tüm komut geçmişini üretir, `grep docker` bunun içinden 'docker' geçen satırları süzer. Çıktıyı dosyaya yazan `>`, arka planda çalıştıran `&`'dir."
+    },
+    {
+      "id": "q4",
+      "question": "Neden her Python projesi için ayrı virtual environment kullanılır?",
+      "options": [
+        "Python bu olmadan çalışmaz",
+        "Kod daha hızlı çalışır",
+        "Her projenin bağımlılıkları izole kalır, sürüm çakışmaları önlenir",
+        "Virtual environment kodu şifreleyerek güvenlik sağlar"
+      ],
+      "answer": 2,
+      "explanation": "Farklı projeler aynı paketin farklı sürümlerine ihtiyaç duyabilir. Virtual environment her projenin bağımlılıklarını kendi klasöründe izole eder; `uv` bunu `.venv` içinde otomatik yönetir. Sistem Python'una paket kurmak zamanla her şeyi kırar."
+    },
+    {
+      "id": "q5",
+      "question": "Bir kütüphanede belirli bir fonksiyonun parametrelerini öğrenmek istiyorsun. Diátaxis modeline göre dokümantasyonun hangi bölümüne bakmalısın?",
+      "options": [
+        "Tutorial",
+        "How-to guide",
+        "Reference",
+        "Explanation"
+      ],
+      "answer": 2,
+      "explanation": "Reference, API'nin teknik sözlüğüdür: fonksiyon imzaları, parametreler, dönüş değerleri. Tutorial başlangıç için, how-to belirli görevler için, explanation tasarım kararlarını anlamak içindir."
+    },
+    {
+      "id": "q6",
+      "question": "Profesyonel geliştirme akışında `main` branch'inin rolü nedir?",
+      "options": [
+        "Denemelerin yapıldığı çalışma alanıdır",
+        "Her zaman çalışır durumda tutulan ana daldır; işler ayrı branch'lerde yapılıp PR ile buraya alınır",
+        "Sadece release günlerinde kullanılan arşivdir",
+        "Her geliştiricinin kendi main branch'i olur"
+      ],
+      "answer": 1,
+      "explanation": "`main` her an deploy edilebilir durumda tutulur. Feature'lar ayrı branch'lerde geliştirilir, code review'dan (PR) geçer ve öyle merge edilir. Tek başına çalışırken bile bu disiplin, seni takım ortamına hazırlar."
+    }
+  ]
+}

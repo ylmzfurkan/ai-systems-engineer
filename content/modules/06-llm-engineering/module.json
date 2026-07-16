@@ -1,0 +1,13 @@
+{
+  "slug": "06-llm-engineering",
+  "order": 6,
+  "title": "LLM Engineering",
+  "description": "LLM'lerle production sistemleri kur: prompting, tool calling, MCP, agents ve evaluation.",
+  "contentStatus": "ready",
+  "goals": [
+    "Prompt'u mühendislik ürünü olarak tasarlamak",
+    "Structured output ve tool calling ile LLM'i sisteme bağlamak",
+    "MCP ve agent mimarilerini uygulamak",
+    "Eval'lerle LLM davranışını ölçülebilir kılmak"
+  ]
+}

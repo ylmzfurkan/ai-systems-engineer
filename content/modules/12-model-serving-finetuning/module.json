@@ -1,0 +1,13 @@
+{
+  "slug": "12-model-serving-finetuning",
+  "order": 12,
+  "title": "Model Serving & Fine-tuning",
+  "description": "Open-weight modelleri çalıştır, servis et ve kendi verinle fine-tune et.",
+  "contentStatus": "outline",
+  "goals": [
+    "Open-weight model ekosisteminde yolunu bulmak",
+    "vLLM ile production inference sunucusu kurmak",
+    "LoRA/QLoRA ile pratik fine-tuning yapmak",
+    "Fine-tune edilmiş modeli değerlendirip servis etmek"
+  ]
+}

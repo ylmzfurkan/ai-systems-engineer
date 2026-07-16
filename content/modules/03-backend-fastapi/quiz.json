@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "JWT tabanlı auth'ta sunucu, token'ı her istekte nasıl doğrular?",
+      "options": [
+        "Veritabanındaki oturum tablosundan token'ı arar",
+        "Token'ın imzasını kendi secret'ıyla doğrular — DB'ye bakmadan içeriğine güvenebilir",
+        "Token'ı her istekte auth sunucusuna gönderir",
+        "Token doğrulanmaz, varlığı yeterlidir"
+      ],
+      "answer": 1,
+      "explanation": "JWT imzalıdır: sunucu imzayı secret ile doğrular; imza geçerliyse payload (user id, expiry) değiştirilmemiş demektir. Bu, JWT'yi stateless yapar — ama iptal etmeyi zorlaştırır; bu yüzden kısa expiry + refresh token kullanılır."
+    },
+    {
+      "id": "q2",
+      "question": "Doküman yüklendiğinde 30 saniye süren bir özetleme işlemi var. Doğru tasarım hangisi?",
+      "options": [
+        "İstek içinde bekletmek — kullanıcı sonucu hemen görür",
+        "İşi kuyruğa atıp hemen 202 dönmek; kullanıcı sonucu sonra sorgular veya bildirim alır",
+        "Timeout'u 60 saniyeye çıkarmak",
+        "İşlemi frontend'de yapmak"
+      ],
+      "answer": 1,
+      "explanation": "30 saniyelik senkron istek; bağlantı kopmaları, timeout'lar ve tükenen worker'lar demektir. Uzun işler background job'a atılır, istek hemen döner (202 Accepted), sonuç ayrı sorgulanır. Bu desen AI uygulamalarında (yavaş LLM işleri) standarttır."
+    },
+    {
+      "id": "q3",
+      "question": "Şifreler veritabanında nasıl saklanmalı?",
+      "options": [
+        "Düz metin — hızlı karşılaştırma için",
+        "Şifrelenerek (encryption) — gerekince çözülür",
+        "bcrypt gibi yavaş, salt'lı bir hash ile — geri döndürülemez",
+        "Base64 ile encode edilerek"
+      ],
+      "answer": 2,
+      "explanation": "Hash tek yönlüdür: DB sızsa bile şifreler geri çıkarılamaz. bcrypt/argon2 kasıtlı yavaştır (brute-force'u zorlaştırır) ve salt sayesinde aynı şifre farklı hash üretir. Encryption çözülebilir olduğu için yanlıştır; Base64 ise sadece kodlamadır, güvenlik değildir."
+    },
+    {
+      "id": "q4",
+      "question": "FastAPI'de Depends kullanmanın test açısından faydası nedir?",
+      "options": [
+        "Testler daha hızlı derlenir",
+        "dependency_overrides ile gerçek bağımlılık (DB, auth) testte sahtesiyle değiştirilebilir",
+        "Depends olmadan test yazılamaz",
+        "Test coverage otomatik ölçülür"
+      ],
+      "answer": 1,
+      "explanation": "Dependency injection'ın meyvesi: route, bağımlılığını dışarıdan alır. Testte app.dependency_overrides ile gerçek DB yerine in-memory sahte, gerçek auth yerine sabit kullanıcı verilebilir — hızlı ve deterministik testler."
+    },
+    {
+      "id": "q5",
+      "question": "REST'te 401 ile 403 arasındaki fark nedir?",
+      "options": [
+        "Aynıdır, ikisi de 'yasak' demektir",
+        "401: kimliğin doğrulanmadı (login gerekli); 403: kimliğin belli ama bu kaynağa yetkin yok",
+        "401 sunucu hatasıdır, 403 istemci hatasıdır",
+        "403 sadece admin endpoint'lerinde kullanılır"
+      ],
+      "answer": 1,
+      "explanation": "401 Unauthorized aslında 'unauthenticated' demektir: geçerli kimlik yok. 403 Forbidden: kimlik geçerli ama izin yok (başkasının dokümanına erişim gibi). Doğru kodu dönmek hem API sözleşmesi hem güvenlik açısından önemlidir."
+    }
+  ]
+}

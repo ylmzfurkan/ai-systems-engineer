@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Bir API'nin yatay ölçeklenebilmesi (kopya ekleyerek) için neden stateless olması gerekir?",
+      "options": [
+        "Stateless kod daha az yer kaplar",
+        "İstekler herhangi bir kopyaya gidebilmelidir; oturum/durum tek makinenin belleğindeyse diğer kopyalar o kullanıcıyı tanıyamaz — durum dışarıda (DB, Redis) tutulmalı",
+        "Load balancer'lar stateful uygulamaları desteklemez",
+        "Stateless olmak güvenlik gereksinimidir"
+      ],
+      "answer": 1,
+      "explanation": "Yatay ölçeklemede load balancer istekleri kopyalara dağıtır. Kullanıcının durumu 3. kopyanın RAM'indeyse ve istek 5. kopyaya düşerse sistem bozulur. Durum paylaşılan katmana (Redis, DB) taşınır; kopyalar birbirinin aynı ve değiştirilebilir olur."
+    },
+    {
+      "id": "q2",
+      "question": "LLM işlemlerini kuyruk arkasına almanın 'yük düzleştirme' (load leveling) faydası nedir?",
+      "options": [
+        "Kuyruk LLM cevaplarını hızlandırır",
+        "Trafik ani yükselse de işleme hızı sabit kalır: kuyruk taşmayı emer, worker'lar kendi hızında tüketir — sistem çökmek yerine gecikir",
+        "Kuyruk maliyeti sıfırlar",
+        "Kullanıcılar kuyruğu görmez, bu yüzden gereksizdir"
+      ],
+      "answer": 1,
+      "explanation": "Anlık 1000 istek, senkron mimaride 1000 eşzamanlı LLM çağrısı (rate limit aşımı, çökme) demektir. Kuyrukla: istekler kabul edilir, worker havuzu sabit hızda işler, tepe yük gecikmeye dönüşür ama sistem ayakta kalır. Backpressure'ın medeni halidir."
+    },
+    {
+      "id": "q3",
+      "question": "Multi-tenant SaaS'ta 'noisy neighbor' problemi nedir?",
+      "options": [
+        "Sunucuların fiziksel gürültüsü",
+        "Bir tenant'ın aşırı kullanımı (dev istekler, yoğun trafik) paylaşılan kaynakları tüketip diğer tenant'ların deneyimini bozması — kota ve adil paylaşım gerektirir",
+        "Tenant'ların birbirinin verisini görmesi",
+        "Çok fazla tenant olması"
+      ],
+      "answer": 1,
+      "explanation": "Paylaşılan altyapıda bir müşterinin batch işi, diğerinin canlı sorgusunu boğabilir. Çözümler: tenant başına rate limit/kota, ayrı kuyruk öncelikleri, büyük müşteriye ayrılmış kapasite. LLM sistemlerinde token bütçesi olarak da uygulanır (veri izolasyonu ise ayrı bir problemdir)."
+    },
+    {
+      "id": "q4",
+      "question": "Banking copilot tasarımında 'insan onayı' katmanı hangi prensibin uygulamasıdır?",
+      "options": [
+        "Kullanıcı deneyimini yavaşlatma prensibi",
+        "Geri döndürülemez/yüksek riskli aksiyonlarda (para transferi) AI önerir, insan onaylar — hatanın maliyeti otomasyonun faydasını aştığında kontrol insanda kalır",
+        "Regülasyonla ilgisi yoktur, tercihtir",
+        "AI'ın yeteneksizliğini gizleme"
+      ],
+      "answer": 1,
+      "explanation": "Otomasyon kararı risk×geri-alınabilirlik matrisiyle verilir: bilgi sorgusu tam otomatik olabilir; para hareketi, düşük hata oranında bile insan onayı ister (hem risk hem regülasyon). 'Human-in-the-loop', güvenilir AI sistemlerinin standart desenidir."
+    }
+  ]
+}

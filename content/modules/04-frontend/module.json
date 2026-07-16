@@ -1,0 +1,13 @@
+{
+  "slug": "04-frontend",
+  "order": 4,
+  "title": "Frontend (TypeScript, React, Next.js)",
+  "description": "AI ürünlerine arayüz kurabilecek kadar frontend: TypeScript, React ve Next.js.",
+  "contentStatus": "ready",
+  "goals": [
+    "TypeScript ile tip güvenli frontend kodu yazmak",
+    "React'in component ve state modelini kavramak",
+    "Next.js App Router ile tam bir uygulama kurmak",
+    "Backend API'ye bağlanan gerçek bir dashboard yapmak"
+  ]
+}

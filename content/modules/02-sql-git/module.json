@@ -1,0 +1,13 @@
+{
+  "slug": "02-sql-git",
+  "order": 2,
+  "title": "SQL & Git",
+  "description": "PostgreSQL ile veri modelleme ve sorgulama, Git ile profesyonel iş akışı.",
+  "contentStatus": "ready",
+  "goals": [
+    "SQL ile veri modelleme ve sorgulamada akıcılık",
+    "Join, index ve transaction kavramlarını uygulamalı öğrenmek",
+    "Query optimization temelleri",
+    "Git'te rebase, conflict çözümü ve PR akışında ustalaşmak"
+  ]
+}

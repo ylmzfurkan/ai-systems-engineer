@@ -1,0 +1,13 @@
+{
+  "slug": "13-system-design",
+  "order": 13,
+  "title": "System Design",
+  "description": "Ölçeklenen AI sistemleri tasarla: queues, event-driven mimari, caching, multi-tenancy.",
+  "contentStatus": "outline",
+  "goals": [
+    "Ölçekleme desenlerini (yatay/dikey, stateless) kavramak",
+    "Queue ve event-driven mimarileri doğru yerde kullanmak",
+    "Rate limiting ve multi-tenancy tasarlamak",
+    "Mimari çizip kararları savunabilmek"
+  ]
+}

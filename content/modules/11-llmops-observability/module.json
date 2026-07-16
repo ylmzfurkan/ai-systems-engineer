@@ -1,0 +1,13 @@
+{
+  "slug": "11-llmops-observability",
+  "order": 11,
+  "title": "LLMOps & Observability",
+  "description": "Production'daki AI sistemini gör: tracing, online eval, maliyet ve latency yönetimi.",
+  "contentStatus": "outline",
+  "goals": [
+    "LLM uygulamasına uçtan uca tracing eklemek",
+    "Production'da kaliteyi sürekli ölçmek (online evals)",
+    "Maliyet ve latency'yi izleyip optimize etmek",
+    "Prompt versiyonlama ve güvenli yayın süreci kurmak"
+  ]
+}

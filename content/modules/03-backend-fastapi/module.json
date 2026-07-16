@@ -1,0 +1,13 @@
+{
+  "slug": "03-backend-fastapi",
+  "order": 3,
+  "title": "Backend Engineering (FastAPI)",
+  "description": "FastAPI ile production kalitesinde API'ler: auth, background işler, WebSocket, logging.",
+  "contentStatus": "ready",
+  "goals": [
+    "REST API tasarım prensiplerini uygulamak",
+    "JWT ve OAuth ile kimlik doğrulama kurmak",
+    "Background worker ve WebSocket kullanmak",
+    "Structured logging ile izlenebilir servis yazmak"
+  ]
+}

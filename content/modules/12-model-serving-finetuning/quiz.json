@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "LoRA'nın tam (full) fine-tuning'e göre temel avantajı nedir?",
+      "options": [
+        "Her zaman daha kaliteli sonuç verir",
+        "Model ağırlıkları dondurulur, yalnızca küçük adaptör matrisleri eğitilir — kat kat az bellek/maliyetle fine-tuning mümkün olur",
+        "Veri seti gerektirmez",
+        "Modeli küçültür"
+      ],
+      "answer": 1,
+      "explanation": "Full fine-tuning milyarlarca parametrenin gradyanını ister — devasa GPU belleği demek. LoRA, ağırlık güncellemelerini düşük ranklı küçük matrislerle temsil eder: eğitilen parametre %1'in altına düşer, tek tüketici GPU'suyla (QLoRA ile daha da az) iş görülür."
+    },
+    {
+      "id": "q2",
+      "question": "Şirket bilgi tabanını modele öğretmek için fine-tuning neden yanlış araçtır?",
+      "options": [
+        "Doğru araçtır",
+        "Fine-tuning davranış/stil/format öğretir; bilgi güvenilir 'kaydedilmez', güncellenemez ve kaynak gösterilemez — bilgi erişimi için RAG doğru araçtır",
+        "Fine-tuning yasal değildir",
+        "Bilgi tabanları çok küçüktür"
+      ],
+      "answer": 1,
+      "explanation": "Fine-tune edilen model bilgiyi bulanık öğrenir, halüsinasyon sürer, belge güncellenince yeniden eğitim gerekir ve 'bunu nereden biliyorsun' sorusu cevapsızdır. Kural: davranış için fine-tuning, bilgi için RAG; çoğu zaman ikisi birlikte."
+    },
+    {
+      "id": "q3",
+      "question": "vLLM'in continuous batching'i neden naive sunucudan çok daha yüksek throughput verir?",
+      "options": [
+        "Daha güçlü GPU kullanır",
+        "İstekleri token seviyesinde dinamik gruplar: biten istek yerini anında yenisine bırakır, GPU sürekli dolu çalışır — sabit batch'lerin 'en yavaşı bekleme' israfı ortadan kalkar",
+        "Cevapları cache'ler",
+        "Modeli quantize eder"
+      ],
+      "answer": 1,
+      "explanation": "Naive yaklaşımda batch, içindeki en uzun üretim bitene kadar kilitlenir. Continuous batching her token adımında batch'i günceller; PagedAttention da KV cache belleğini verimli yönetir. Sonuç: aynı donanımda kat kat throughput."
+    },
+    {
+      "id": "q4",
+      "question": "Fine-tuning projesinde eğitimden ÖNCE baseline eval ölçmek neden şarttır?",
+      "options": [
+        "Şart değildir, eğitim sonrası ölçmek yeterli",
+        "'İyileşme' iddiası ancak öncesiyle karşılaştırınca anlamlıdır; ayrıca baseline yeterince iyiyse fine-tuning'e hiç gerek olmadığını da gösterir",
+        "GPU ısınması için gereklidir",
+        "Veri setini büyütmek için"
+      ],
+      "answer": 1,
+      "explanation": "Baseline olmadan 'fine-tuned model %78 başarılı' bilgisi boştur — base model %80 yapıyor olabilir. Ölçüm sırası: baseline → (belki önce daha iyi prompt dene!) → eğit → aynı eval ile karşılaştır. Mühendislik iddiası ölçümle yapılır."
+    }
+  ]
+}

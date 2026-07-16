@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "IAM'de 'least privilege' prensibi ne demektir?",
+      "options": [
+        "En az sayıda kullanıcı oluşturmak",
+        "Her kimliğe yalnızca işini yapması için gereken minimum izni vermek — fazlası saldırı yüzeyidir",
+        "Admin yetkisini tek kişide toplamak",
+        "Tüm servislerin aynı rolü paylaşması"
+      ],
+      "answer": 1,
+      "explanation": "Uygulamanın S3'te tek bucket'a yazması gerekiyorsa, izni de sadece o bucket'a yazma olmalı. Sızan bir credential'ın verebileceği zarar, sahip olduğu izinlerle sınırlıdır — bu yüzden geniş izin, gizli borçtur."
+    },
+    {
+      "id": "q2",
+      "question": "Docker multi-stage build'in amacı nedir?",
+      "options": [
+        "Birden fazla uygulamayı tek imaja koymak",
+        "Build araçlarını (derleyici, dev bağımlılıkları) son imajın dışında bırakmak — küçük ve az saldırı yüzeyli production imajı",
+        "İmajı birden fazla platforma dağıtmak",
+        "Build'i paralelleştirmek"
+      ],
+      "answer": 1,
+      "explanation": "İlk stage'de bağımlılıklar kurulur ve build yapılır; son stage'e yalnızca çalışmak için gerekenler kopyalanır. Sonuç: 1.5GB'lik build ortamı yerine 150MB'lik temiz production imajı — daha hızlı deploy, daha az güvenlik riski."
+    },
+    {
+      "id": "q3",
+      "question": "Terraform state dosyası neden kritiktir?",
+      "options": [
+        "Sadece log amaçlıdır",
+        "Terraform'un 'gerçekte ne kurulu' bilgisidir; kaybolursa Terraform mevcut kaynakları tanıyamaz ve yönetemez",
+        "AWS şifrelerini saklar",
+        "Kod formatını belirler"
+      ],
+      "answer": 1,
+      "explanation": "State, kod ile gerçek altyapı arasındaki eşlemedir: 'bu resource bloğu, AWS'deki şu instance'. plan/apply farkları state üzerinden hesaplanır. Takım ortamında remote state (S3 + kilit) kullanılır; state'i kaybetmek altyapıyı 'sahipsiz' bırakır."
+    },
+    {
+      "id": "q4",
+      "question": "CI'da her PR'da testlerin otomatik çalışmasının değeri nedir?",
+      "options": [
+        "Geliştiricinin lokalde test çalıştırmasını engellemek",
+        "Bozan değişikliğin main'e girmeden yakalanması — 'bende çalışıyordu' devrinin kapanması",
+        "Test sayısını artırmak",
+        "Deploy'u yavaşlatmak"
+      ],
+      "answer": 1,
+      "explanation": "CI, kalite kapısıdır: her PR aynı temiz ortamda test edilir; unutulan dosya, bozulan bağımlılık, kırılan test merge öncesi görünür. Yeşil CI olmadan merge yok kuralı, main'in her zaman deploy edilebilir kalmasını sağlar."
+    },
+    {
+      "id": "q5",
+      "question": "Kubernetes ne zaman GEREKSİZ karmaşıklıktır?",
+      "options": [
+        "Hiçbir zaman — her proje K8s kullanmalı",
+        "Tek-birkaç servisli, küçük ekipli bir üründe — ECS/Fargate veya tek sunucu + compose çoğu zaman yeterlidir",
+        "Sadece startuplarda",
+        "Container kullanmayan projelerde"
+      ],
+      "answer": 1,
+      "explanation": "K8s; onlarca servis, çoklu ekip ve karmaşık ölçekleme ihtiyaçları için tasarlandı. Bedeli dik öğrenme eğrisi ve operasyon yüküdür. Mühendislik olgunluğu, aracı bilmek kadar 'şu an gerekmiyor' diyebilmektir — öğren ama varsayılan yapma."
+    }
+  ]
+}

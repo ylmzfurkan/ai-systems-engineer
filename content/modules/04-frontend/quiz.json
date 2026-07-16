@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "React'te state güncellenince ne olur?",
+      "options": [
+        "Sayfa yeniden yüklenir",
+        "Component (ve alt component'leri) yeniden render edilir — UI yeni state'i yansıtır",
+        "Sadece DOM elle güncellenirse değişir",
+        "State güncellemek yasaktır, props kullanılır"
+      ],
+      "answer": 1,
+      "explanation": "React'in temel modeli: UI = f(state). setState çağrısı re-render tetikler; React sanal DOM farkını hesaplayıp gerçek DOM'u minimal şekilde günceller. DOM'u elle değiştirmek React'te anti-pattern'dir."
+    },
+    {
+      "id": "q2",
+      "question": "Next.js'te server component ile client component farkı nedir?",
+      "options": [
+        "Server component'ler daha yavaştır",
+        "Server component sunucuda render edilir, bundle'a girmez; client component ('use client') tarayıcıda çalışır ve etkileşim (useState, onClick) sunar",
+        "Client component'ler veritabanına doğrudan erişebilir",
+        "Fark sadece dosya adındadır"
+      ],
+      "answer": 1,
+      "explanation": "Varsayılan server component'tir: sunucuda çalışır, DB'ye erişebilir, JS bundle'ını şişirmez. Etkileşim (state, event) gereken yerde 'use client' ile client component kullanılır. Doğru ayrım, hızlı ve temiz Next.js uygulamasının anahtarıdır."
+    },
+    {
+      "id": "q3",
+      "question": "API'den veri çeken bir component'te hangi durumlar mutlaka ele alınmalı?",
+      "options": [
+        "Sadece başarılı cevap",
+        "Loading, error ve boş sonuç durumları — kullanıcı her durumda anlamlı bir şey görmeli",
+        "Sadece error — loading çok kısa sürer",
+        "Hiçbiri, fetch otomatik halleder"
+      ],
+      "answer": 1,
+      "explanation": "Gerçek ağ yavaş ve güvenilmezdir. Profesyonel arayüz üç durumu da tasarlar: yüklüyor (skeleton/spinner), hata (mesaj + tekrar dene), boş (yönlendirici mesaj). Bu, junior ile mid-level frontend farkının en görünür yeridir."
+    },
+    {
+      "id": "q4",
+      "question": "TypeScript'te API cevabını tiplemenin pratik faydası nedir?",
+      "options": [
+        "Çalışma zamanında cevabı otomatik doğrular",
+        "Alan adı değişirse/yanlış yazılırsa hatayı çalıştırmadan, editörde görürsün",
+        "API daha hızlı cevap verir",
+        "Backend kodunu değiştirmeden şema değişikliği yapılabilir"
+      ],
+      "answer": 1,
+      "explanation": "TypeScript derleme zamanı güvencesidir: response.usre gibi yazım hatası veya değişen alan adı anında kırmızı çizer. Çalışma zamanı doğrulaması yapmaz (o iş zod gibi kütüphanelerin) — ama geliştirme hızı ve refactor güvenliği için vazgeçilmezdir."
+    }
+  ]
+}

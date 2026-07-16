@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "def add(item, items=[]) tanımındaki sorun nedir?",
+      "options": [
+        "Liste parametre olarak geçirilemez",
+        "Mutable default argüman tüm çağrılar arasında paylaşılır — önceki çağrıların verisi sızarak birikir",
+        "items parametresi zorunlu olmalıydı",
+        "Hiçbir sorun yok, geçerli bir tanım"
+      ],
+      "answer": 1,
+      "explanation": "Default değerler fonksiyon tanımlanırken BİR KEZ oluşturulur. Mutable bir default ([] veya {}) tüm çağrılarda aynı nesnedir; append edilen elemanlar sonraki çağrılarda da görünür. Doğrusu: items=None yapıp içeride None kontrolüyle yeni liste oluşturmak."
+    },
+    {
+      "id": "q2",
+      "question": "Dict'te olmayan bir anahtara `user[\"email\"]` ile erişmek ile `user.get(\"email\")` arasındaki fark nedir?",
+      "options": [
+        "İkisi de None döner",
+        "İkisi de KeyError fırlatır",
+        "Köşeli parantez KeyError fırlatır, get() None (veya verilen varsayılanı) döner",
+        "get() daha yavaştır, başka fark yoktur"
+      ],
+      "answer": 2,
+      "explanation": "user[\"email\"] anahtar yoksa KeyError fırlatır; user.get(\"email\") None döner, user.get(\"email\", \"yok\") ise varsayılan değeri döner. Anahtarın var olmayabileceği durumlarda get() daha güvenlidir."
+    },
+    {
+      "id": "q3",
+      "question": "asyncio.gather(fetch('a'), fetch('b'), fetch('c')) her biri 2 saniyelik üç I/O işlemini toplam kaç saniyede tamamlar?",
+      "options": [
+        "~6 saniye — sırayla çalışırlar",
+        "~2 saniye — bekleme süreleri örtüşür",
+        "~0 saniye — async işlemler beklemez",
+        "Belirsiz — thread sayısına bağlı"
+      ],
+      "answer": 1,
+      "explanation": "gather, coroutine'leri eşzamanlı bekletir: biri I/O beklerken event loop diğerini ilerletir. Üç adet 2 saniyelik bekleme örtüşerek ~2 saniyede biter. Bu concurrency'dir (tek thread'de örtüşen beklemeler), parallelism değil."
+    },
+    {
+      "id": "q4",
+      "question": "Async bir fonksiyonun içinde time.sleep(5) çağırmanın sonucu ne olur?",
+      "options": [
+        "Sadece o coroutine 5 saniye bekler, diğerleri çalışmaya devam eder",
+        "Hata fırlatılır — async içinde time.sleep yasaktır",
+        "Tüm event loop 5 saniye donar; hiçbir coroutine ilerleyemez",
+        "Python otomatik olarak asyncio.sleep'e çevirir"
+      ],
+      "answer": 2,
+      "explanation": "time.sleep senkron (bloklayan) bir çağrıdır — kontrolü event loop'a bırakmaz. Tek thread'li event loop bu sürede tamamen donar. Async kod içinde her zaman bloklamayan karşılıklar kullanılmalı: asyncio.sleep, httpx.AsyncClient vb."
+    },
+    {
+      "id": "q5",
+      "question": "Dataclass yerine ne zaman Pydantic modeli tercih etmelisin?",
+      "options": [
+        "Kod daha kısa olsun istediğinde",
+        "Veri sınırdan geçiyorsa (API isteği, LLM çıktısı, config) — doğrulama ve dönüştürme gerektiğinde",
+        "Sadece FastAPI kullanırken, başka durumda gereksizdir",
+        "Performans kritik olduğunda"
+      ],
+      "answer": 1,
+      "explanation": "Dataclass tip bildirir ama denetlemez; Pydantic ise gelen ham veriyi doğrular ve dönüştürür (örn. \"27\" → 27). Dış dünyadan gelen güvenilmez veri için Pydantic, iç veri yapıları için dataclass yeterlidir."
+    },
+    {
+      "id": "q6",
+      "question": "uv.lock dosyasının amacı nedir ve commit edilmeli midir?",
+      "options": [
+        "Geçici cache dosyasıdır, .gitignore'a eklenmelidir",
+        "Bağımlılıkların tam sürümlerini kilitler; commit edilir ki her ortamda birebir aynı kurulum yapılabilsin",
+        "Sadece production deploy'da kullanılır",
+        "pyproject.toml ile aynı bilgiyi tutar, ikisinden biri yeterlidir"
+      ],
+      "answer": 1,
+      "explanation": "pyproject.toml esnek aralıklar tanımlar (pydantic>=2.0), uv.lock ise çözümlenmiş tam sürümleri kaydeder (2.9.2). Commit edilir; böylece 'uv sync' her makinede ve her zaman birebir aynı ortamı kurar."
+    },
+    {
+      "id": "q7",
+      "question": "pytest'te dış API çağrısı yapan bir fonksiyonu test ederken doğru yaklaşım hangisi?",
+      "options": [
+        "Testte gerçek API'yi çağırmak — en gerçekçi sonuç budur",
+        "API çağrısını monkeypatch/mock ile taklit edip kendi mantığını izole test etmek",
+        "API gerektiren fonksiyonlar test edilemez, atlanır",
+        "Testi sadece internet varken çalıştırmak"
+      ],
+      "answer": 1,
+      "explanation": "Unit test hızlı, deterministik ve ücretsiz olmalı. Gerçek API çağrısı yavaş, pahalı ve kırılgandır (ağ, rate limit). Dış bağımlılık mock'lanır; böylece test SENİN kodunun mantığını doğrular. Gerçek entegrasyon ayrı, az sayıda integration test ile denenir."
+    },
+    {
+      "id": "q8",
+      "question": "İnheritance yerine composition tercih edilmesi gereken durum hangisi?",
+      "options": [
+        "'X bir Y'dir' ilişkisi varsa",
+        "'X'in bir Y'si var' ilişkisi varsa — örn. KnowledgeBase'in bir VectorStore'u olması",
+        "Kod tekrarını önlemek her zaman inheritance ister",
+        "Composition sadece testlerde kullanılır"
+      ],
+      "answer": 1,
+      "explanation": "Inheritance 'is-a' (SearchableDocument bir Document'tır), composition 'has-a' (KnowledgeBase'in bir store'u var) içindir. Composition bağımlılıkları dışarıdan verilebilir kılar (dependency injection) — bu da test ederken mock verme imkânı sağlar."
+    }
+  ]
+}

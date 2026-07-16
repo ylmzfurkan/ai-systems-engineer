@@ -1,0 +1,13 @@
+{
+  "slug": "09-cloud-deployment",
+  "order": 9,
+  "title": "Cloud & Deployment",
+  "description": "AWS, Docker, Kubernetes, CI/CD ve Terraform ile sistemlerini production'a taşı.",
+  "contentStatus": "outline",
+  "goals": [
+    "AWS çekirdek servislerini kullanmak (IAM, EC2, S3, RDS, ECS, Lambda)",
+    "Docker'da derinleşmek ve imaj optimize etmek",
+    "GitHub Actions ile CI/CD pipeline'ı kurmak",
+    "Terraform ile altyapıyı kod olarak yönetmek"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "15-portfolio",
+  "order": 15,
+  "title": "Portfolio",
+  "description": "10 production-quality proje: işe alınmanı sağlayacak kanıt seti.",
+  "contentStatus": "outline",
+  "goals": [
+    "Production-quality standardını her projede uygulamak",
+    "Projeleri anlatan demo ve yazılar üretmek",
+    "Tutarlı, görünür bir mühendis profili oluşturmak"
+  ]
+}

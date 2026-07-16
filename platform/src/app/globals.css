@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #09090b;
+  color: #e4e4e7;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Ders içeriği (markdown) tipografisi */
+.prose-lesson {
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.prose-lesson h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fafafa;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+.prose-lesson h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: #fafafa;
+  margin: 2.25rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #27272a;
+  letter-spacing: -0.01em;
+}
+.prose-lesson h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-lesson p {
+  margin: 0.75rem 0;
+  color: #d4d4d8;
+}
+.prose-lesson ul,
+.prose-lesson ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  color: #d4d4d8;
+}
+.prose-lesson ul { list-style: disc; }
+.prose-lesson ol { list-style: decimal; }
+.prose-lesson li { margin: 0.35rem 0; }
+.prose-lesson li::marker { color: #71717a; }
+.prose-lesson strong { color: #fafafa; font-weight: 600; }
+.prose-lesson a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #34d39955;
+}
+.prose-lesson a:hover { text-decoration-color: #34d399; }
+.prose-lesson code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+}
+.prose-lesson :not(pre) > code {
+  background: #27272a;
+  color: #fbbf24;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+}
+.prose-lesson pre {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 0.6rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.prose-lesson pre code {
+  background: transparent;
+  padding: 0;
+}
+.prose-lesson blockquote {
+  border-left: 3px solid #f59e0b;
+  background: #f59e0b0f;
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #e4e4e7;
+}
+.prose-lesson blockquote p { margin: 0.25rem 0; }
+.prose-lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.prose-lesson th {
+  text-align: left;
+  font-weight: 600;
+  color: #fafafa;
+  border-bottom: 1px solid #3f3f46;
+  padding: 0.5rem 0.75rem;
+}
+.prose-lesson td {
+  border-bottom: 1px solid #27272a;
+  padding: 0.5rem 0.75rem;
+  color: #d4d4d8;
+}
+.prose-lesson hr {
+  border: none;
+  border-top: 1px solid #27272a;
+  margin: 2rem 0;
+}

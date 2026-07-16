@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The Mom Test'e göre 'Bu ürünü kullanır mıydın?' sorusu neden kötüdür?",
+      "options": [
+        "Çok uzun bir sorudur",
+        "İnsanlar kibarlıktan/iyimserlikten evet der — gelecek vaadi veridir sanılır ama değildir; geçmiş davranış ('en son ne zaman, ne yaptın?') gerçek veridir",
+        "Kullanıcılar ürünü anlamaz",
+        "Yasal sorun çıkarır"
+      ],
+      "answer": 1,
+      "explanation": "Hipotetik sorular kibarlık cevabı üretir. Gerçek sinyal geçmiştedir: problemi yaşamış mı, çözmek için para/zaman harcamış mı, bugün nasıl hallediyor? Görüşmede ürününü anlatma — kullanıcının hayatını dinle."
+    },
+    {
+      "id": "q2",
+      "question": "AI destek botunda 'cevaplanan mesaj sayısı' neden vanity metric olabilir?",
+      "options": [
+        "Sayması zordur",
+        "Aktiviteyi ölçer, değeri değil — bot çok cevap verip hiç problem çözmüyor olabilir; gerçek metrik çözüm oranı ve eskalasyonsuz tamamlanan konuşmadır",
+        "Kullanıcılar mesaj atmaz",
+        "Vanity metric diye bir şey yoktur"
+      ],
+      "answer": 1,
+      "explanation": "Vanity metric büyür ve iyi hissettirir ama karar ürettirmez. 'Bot 10 bin mesaj cevapladı' — peki kaç sorun çözüldü, kaç kullanıcı insana kaçtı, kaçı bir daha geldi? Metrik seçerken sor: bu sayı değişince ne yapacağım?"
+    },
+    {
+      "id": "q3",
+      "question": "AI ürününde kaynak gösterme (citations) hangi UX problemini çözer?",
+      "options": [
+        "Sayfayı doldurma problemi",
+        "Güven problemi: kullanıcı iddiayı doğrulayabilir, sistem yanıldığında bunu fark edebilir — belirsiz çıktılı sistemde denetlenebilirlik güvenin temelidir",
+        "Telif hakkı problemi",
+        "Latency problemi"
+      ],
+      "answer": 1,
+      "explanation": "LLM'ler ikna edici yanlışlar üretebilir. Kaynak linki, kullanıcıya 'bana körü körüne güvenme, kontrol et' imkânı verir; hatalı cevabın maliyetini düşürür ve uzun vadeli güveni artırır. Enterprise AI'da genelde pazarlık dışı bir gerekliliktir."
+    },
+    {
+      "id": "q4",
+      "question": "Kullanıcı başına aylık 50 istek × istek başına $0.04 maliyet, $5/ay fiyatlı üründe ne anlama gelir?",
+      "options": [
+        "Sorun yok, kâr var",
+        "Maliyet $2/ay = brüt marj %60 — yaşayabilir ama kırılgan; yoğun kullanıcılar zarar ettirebilir, maliyet optimizasyonu (cache, model kademesi) ve kullanım limiti gerekir",
+        "Ürün hemen kapatılmalı",
+        "Fiyat 10 katına çıkarılmalı"
+      ],
+      "answer": 1,
+      "explanation": "50×$0.04=$2 maliyet, $5 gelir: ortalama iyi görünür ama dağılıma bak — %10'luk yoğun kesim 500 istek atıyorsa onlar başına $20 maliyet var. Bu yüzden AI ürünlerinde kullanım kotası, model kademelendirme ve caching ürün kararlarıdır, sadece mühendislik değil."
+    }
+  ]
+}
